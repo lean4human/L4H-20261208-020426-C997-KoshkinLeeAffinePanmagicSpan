@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero, negative and positive entries are allowed. The common sum can be zero.",
+      "clause": "panmagic_lines",
+      "conclusion": "All four line families have the same real sum.",
+      "definitions": "M i (i-k) runs through i−j=k. M i (k-i) runs through i+j=k. Both enumerate every point on the indicated line exactly once.",
+      "dependencies": "Mathlib ZMod, Matrix, ℝ and finite sums.",
+      "hypotheses": "The order is nonzero, as follows from 1<n, so the line sums are finite over ZMod n.",
+      "nonvacuity": "The all-ones matrix has common sum n and the zero matrix has common sum zero.",
+      "quantifiers": "One existential magic sum for each M, followed by universal quantification over every row, column and diagonal residue.",
+      "scope_and_credit": "Primary source §2, Definition 2 and the preceding definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The unit conditions apply also over composite residue rings. No restriction on the intercept is needed.",
+      "clause": "affine_generators",
+      "conclusion": "The generating set contains exactly the affine permutation matrices that are panmagic.",
+      "definitions": "Multiplication by a followed by addition of b acts by j ↦ aj+b. Transposition makes its column j have the 1 in row aj+b. The diagonal projections of these entries are (a−1)j+b and (a+1)j+b.",
+      "dependencies": "Mathlib units, equivalence composition and permutation matrices.",
+      "hypotheses": "The slope a is a unit. The condition IsPanmagic on this matrix is equivalent to bijectivity of both diagonal projections, hence to a−1 and a+1 being units.",
+      "nonvacuity": "Slope 2 with any intercept is admissible because 2 and 3 are units at a Pólya order.",
+      "quantifiers": "An affine generator has some unit a and an arbitrary residue b, with the resulting matrix satisfying IsPanmagic.",
+      "scope_and_credit": "Primary source §2, §5 Corollary 1 and the affine clause of §8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order 1 is trivially spanned by its identity. Order 25 is included and supplies a counterexample, with affine dimension 209 and full dimension 529.",
+      "clause": "polya_real_span",
+      "conclusion": "The affirmative claim says that the affine generators span the entire real panmagic space at every admissible order.",
+      "definitions": "Submodule.span ℝ allows arbitrary real linear combinations. Pointwise equivalence with IsPanmagic encodes equality of the two spaces.",
+      "dependencies": "Mathlib real submodules suffice for the target. For the disproof, fixed TrureTuring commit 4ba5dfd8a2eae1889efb6c6b05417ce6d8e3ef83 supplies KoshkinLeePanmagicSpan.result.",
+      "hypotheses": "The two nondivisibility conditions are equivalent to coprimality with 6. The target supplies NeZero n from 1<n.",
+      "nonvacuity": "Prime order 5 satisfies the hypotheses, and the pinned theorem shows spanning at all prime Pólya orders.",
+      "quantifiers": "For every n>1 with 2 ∤ n and 3 ∤ n, for every real matrix M of order n.",
+      "scope_and_credit": "Koshkin and Lee pose the affine alternative in the cited §8 and §9. The TrureTuring proof answers that alternative via order 25. The source separately asks about spanning by all panmagic permutations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af8ce2f340ad03e61fe91e0775b9b02b95322ec250573bbac8d186a9adbea668",
+  "repository": "lean4human/L4H-20261208-020426-C997-KoshkinLeeAffinePanmagicSpan",
+  "reviewer_operation": "site-review-UjyM9dVTOKHkdKS5XYaqcGGx0ILbhy8LufJBE3UPcHo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The primary PDF §8 p. 16 and companion PDF §9 p. 21 both ask the affine span question for Pólya orders. Sections 2, 3 and 5 of the primary source supply the matrix convention, the Pólya condition and the affine criterion. Their unrestricted linear-span question precedes the separate positive-combination discussion. The frozen target and both languages include the full affirmative affine claim. The 2026 source year records the checked arXiv version and the DOI identifies the 2025 journal bibliographic record. The pinned TrureTuring result refutes the universal affine claim via the composite Pólya order 25.",
+  "source_digest": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6",
+  "target_id": "proposition"
+}

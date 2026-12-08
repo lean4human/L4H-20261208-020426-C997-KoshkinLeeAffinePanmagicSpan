@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A real matrix is panmagic if every row, every column, every wraparound diagonal $i-j=k$, and every wraparound antidiagonal $i+j=k$ has one common real sum.",
+      "id": "panmagic_lines",
+      "lean_fragment": "def KoshkinLeeAffinePanmagic.IsPanmagic (n : ℕ) [NeZero n]\n    (M : Matrix (ZMod n) (ZMod n) ℝ) : Prop :=\n  ∃ magicSum : ℝ,\n    (∀ i : ZMod n, ∑ j : ZMod n, M i j = magicSum) ∧\n    (∀ j : ZMod n, ∑ i : ZMod n, M i j = magicSum) ∧\n    (∀ k : ZMod n, ∑ i : ZMod n, M i (i - k) = magicSum) ∧\n    (∀ k : ZMod n, ∑ i : ZMod n, M i (k - i) = magicSum)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An affine permutation is $\\sigma(j)=aj+b$ with $a$ a unit and $b$ any residue. Its permutation matrix sends $e_j$ to $e_{\\sigma(j)}$ and is panmagic exactly when $a-1$ and $a+1$ are also units.",
+      "id": "affine_generators",
+      "lean_fragment": "def KoshkinLeeAffinePanmagic.affinePermutation (n : ℕ)\n    (a : (ZMod n)ˣ) (b : ZMod n) : Equiv.Perm (ZMod n) :=\n  a.mulLeft.trans (Equiv.addRight b)\n\n/-- Column `j` has its 1 in row `a * j + b`. -/\ndef KoshkinLeeAffinePanmagic.affineMatrix (n : ℕ)\n    (a : (ZMod n)ˣ) (b : ZMod n) : Matrix (ZMod n) (ZMod n) ℝ :=\n  ((KoshkinLeeAffinePanmagic.affinePermutation n a b).permMatrix ℝ).transpose\n\n/-- The generating matrices are the affine permutation matrices that are panmagic. -/\ndef KoshkinLeeAffinePanmagic.affinePanmagicMatrices (n : ℕ) [NeZero n] :\n    Set (Matrix (ZMod n) (ZMod n) ℝ) :=\n  {M | ∃ (a : (ZMod n)ˣ) (b : ZMod n),\n    M = KoshkinLeeAffinePanmagic.affineMatrix n a b ∧ KoshkinLeeAffinePanmagic.IsPanmagic n M}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every natural number $n>1$ coprime to $6$, the real linear span of the affine panmagic permutation matrices of order $n$ is the entire space of real panmagic matrices of order $n$.",
+      "id": "polya_real_span",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ hn : 1 < n, ¬ 2 ∣ n → ¬ 3 ∣ n →\n    letI : NeZero n := ⟨Nat.ne_zero_of_lt hn⟩\n    ∀ M : Matrix (ZMod n) (ZMod n) ℝ,\n      M ∈ Submodule.span ℝ (KoshkinLeeAffinePanmagic.affinePanmagicMatrices n) ↔\n        KoshkinLeeAffinePanmagic.IsPanmagic n M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-503a7d4361725706c58f8281b29033cd5983558e",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affine alternative in §8 over the reals for every nontrivial Pólya order. Span membership is equivalent to having a common sum on all four line families.",
+      "credit": "Sergiy Koshkin and Jaeho Lee pose the question in arXiv:2606.22221v1 §8 and restate it in arXiv:2606.23735v1 §9. They cite Hou, Lecuona, Mullen and Sellers for the odd-order dimension. TrureTuring’s fixed KoshkinLeePanmagicSpan.result refutes the affine alternative at order 25.",
+      "motivation": "The affine maps supply explicit modular generators for the space cut out by the four families of panmagic line sums.",
+      "statement": "Prove or refute the affine alternative posed in §8. For every natural number $n>1$ coprime to $6$, the real linear span of the affine panmagic permutation matrices of order $n$ is the entire space of real panmagic matrices of order $n$.",
+      "title": "Koshkin and Lee’s §8 affine panmagic permutation span question"
+    },
+    "zh": {
+      "contribution": "目标把第 8 节的仿射备选形式化为实数域上对每个非平凡 Pólya 阶的断言。属于张成空间当且仅当四类线都具有同一个公共和。",
+      "credit": "Sergiy Koshkin 和 Jaeho Lee 在 arXiv:2606.22221v1 第 8 节提问，并在 arXiv:2606.23735v1 第 9 节重述。他们引用 Hou、Lecuona、Mullen 和 Sellers 的奇数阶维数结论。TrureTuring 的固定声明 KoshkinLeePanmagicSpan.result 以 25 阶否证仿射备选。",
+      "motivation": "仿射映射给出显式的模算术生成元，可用于研究由四类线和条件确定的泛魔方矩阵空间。",
+      "statement": "证明或否证第 8 节提出的仿射备选命题。对每个大于 $1$ 且与 $6$ 互素的自然数 $n$，$n$ 阶仿射泛魔方置换矩阵的实线性张成等于全体 $n$ 阶实泛魔方矩阵所成的空间。",
+      "title": "Koshkin 和 Lee 第 8 节的仿射泛魔方置换矩阵实线性张成问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-020426-C997-KoshkinLeeAffinePanmagicSpan",
+  "review_scope": {
+    "boundary_cases": "n=1 is trivial and its omission leaves the universal question equivalent. The target includes both prime and composite Pólya orders, including 5 and 25.",
+    "correspondence": {
+      "conclusion": "Every real matrix of each admissible order lies in Submodule.span ℝ of the affine panmagic permutation matrices exactly when it is panmagic.",
+      "correspondence": "The frozen Lean bytes and digest agree with the publication. Both language versions specify the same scalar field, line sums, permutation orientation, affine restriction and order quantification.",
+      "definitions": "Rows and columns are in ZMod n. A single real value is shared by all rows, columns, difference diagonals and sum diagonals. The unit slope and translation give j ↦ aj+b and the transposed Mathlib permutation matrix has its column j supported in row aj+b.",
+      "hypotheses": "Natural order n>1 with 2 and 3 each failing to divide n, equivalent to gcd(n,6)=1.",
+      "reviewer": "site-review-UjyM9dVTOKHkdKS5XYaqcGGx0ILbhy8LufJBE3UPcHo",
+      "scope": "This covers the affirmative affine alternative. The full permutation family and the positive-combination problem are separate questions in the source.",
+      "source_statement": "Koshkin and Lee, arXiv:2606.22221v1 §8 p. 16, the affine alternative. The same authors repeat it in arXiv:2606.23735v1 §9 p. 21."
+    },
+    "dependencies": "The target imports only Mathlib. A separate disproof invokes the pinned TrureTuring theorem, whose claim is definitionally equal to the frozen proposition.",
+    "domains": "Natural orders, matrices over ℝ indexed by ZMod n, slopes in (ZMod n)ˣ, arbitrary intercepts in ZMod n.",
+    "nonvacuity": "At each admissible order a=2 and b=0 give a panmagic affine permutation, since 2, 1, 3 are units. The constant real matrices also satisfy the line-sum predicate.",
+    "preparer": "site-publication-503a7d4361725706c58f8281b29033cd5983558e",
+    "reviewer": "site-review-UjyM9dVTOKHkdKS5XYaqcGGx0ILbhy8LufJBE3UPcHo",
+    "source_sha256": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6",
+    "target_digest": "5d3aa14e1ac3e47f16ea106a5cf798a3ec7d000fae7edcacdf7c026ba53953ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergiy Koshkin",
+      "Jaeho Lee"
+    ],
+    "locator": "arXiv:2606.22221v1, §8, p. 16, affine alternative (“or already affine ones”). Restated in arXiv:2606.23735v1, §9, p. 21.",
+    "path": "README.md",
+    "prior_credit": "Koshkin and Lee pose the affine alternative and record the known full-space dimension in odd order. TrureTuring’s pinned KoshkinLeePanmagicSpan.result refutes the affine alternative at order 25 via its prime-order characterization. The authors ask separately about the span of the full family of panmagic permutations.",
+    "revision": "503a7d4361725706c58f8281b29033cd5983558e",
+    "sha256": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6"
+  },
+  "source_digest": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6",
+  "sources": {
+    "README.md": {
+      "sha256": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Module.Submodule.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permutation\n\nopen scoped BigOperators\n\n/-- The four families of lines have a single common real sum. -/\ndef KoshkinLeeAffinePanmagic.IsPanmagic (n : ℕ) [NeZero n]\n    (M : Matrix (ZMod n) (ZMod n) ℝ) : Prop :=\n  ∃ magicSum : ℝ,\n    (∀ i : ZMod n, ∑ j : ZMod n, M i j = magicSum) ∧\n    (∀ j : ZMod n, ∑ i : ZMod n, M i j = magicSum) ∧\n    (∀ k : ZMod n, ∑ i : ZMod n, M i (i - k) = magicSum) ∧\n    (∀ k : ZMod n, ∑ i : ZMod n, M i (k - i) = magicSum)\n\n/-- The affine permutation sends `j` to `a * j + b`. -/\ndef KoshkinLeeAffinePanmagic.affinePermutation (n : ℕ)\n    (a : (ZMod n)ˣ) (b : ZMod n) : Equiv.Perm (ZMod n) :=\n  a.mulLeft.trans (Equiv.addRight b)\n\n/-- Column `j` has its 1 in row `a * j + b`. -/\ndef KoshkinLeeAffinePanmagic.affineMatrix (n : ℕ)\n    (a : (ZMod n)ˣ) (b : ZMod n) : Matrix (ZMod n) (ZMod n) ℝ :=\n  ((KoshkinLeeAffinePanmagic.affinePermutation n a b).permMatrix ℝ).transpose\n\n/-- The generating matrices are the affine permutation matrices that are panmagic. -/\ndef KoshkinLeeAffinePanmagic.affinePanmagicMatrices (n : ℕ) [NeZero n] :\n    Set (Matrix (ZMod n) (ZMod n) ℝ) :=\n  {M | ∃ (a : (ZMod n)ˣ) (b : ZMod n),\n    M = KoshkinLeeAffinePanmagic.affineMatrix n a b ∧ KoshkinLeeAffinePanmagic.IsPanmagic n M}\n\n/-- The affirmative affine alternative in Koshkin and Lee, §8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∀ hn : 1 < n, ¬ 2 ∣ n → ¬ 3 ∣ n →\n    letI : NeZero n := ⟨Nat.ne_zero_of_lt hn⟩\n    ∀ M : Matrix (ZMod n) (ZMod n) ℝ,\n      M ∈ Submodule.span ℝ (KoshkinLeeAffinePanmagic.affinePanmagicMatrices n) ↔\n        KoshkinLeeAffinePanmagic.IsPanmagic n M\n",
+    "state": "preparing",
+    "target_digest": "5d3aa14e1ac3e47f16ea106a5cf798a3ec7d000fae7edcacdf7c026ba53953ef"
+  },
+  "target_id": "proposition"
+}
