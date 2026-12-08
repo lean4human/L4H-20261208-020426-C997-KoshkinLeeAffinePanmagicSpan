@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-020426-C997-KoshkinLeeAffinePanmagicSpan",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or refute the affine alternative posed in §8. For every natural number $n>1$ coprime to $6$, the real linear span of the affine panmagic permutation matrices of order $n$ is the entire space of real panmagic matrices of order $n$.",
+          "title": "Koshkin and Lee’s §8 affine panmagic permutation span question",
+          "value": "The question asks whether the explicit modular affine generators suffice to express every real panmagic matrix as a real linear combination. The order of the matrices determines when these generators span the entire line-sum space."
+        },
+        "zh": {
+          "statement": "证明或否证第 8 节提出的仿射备选命题。对每个大于 $1$ 且与 $6$ 互素的自然数 $n$，$n$ 阶仿射泛魔方置换矩阵的实线性张成等于全体 $n$ 阶实泛魔方矩阵所成的空间。",
+          "title": "Koshkin 和 Lee 第 8 节的仿射泛魔方置换矩阵实线性张成问题",
+          "value": "此题考察模算术给出的仿射生成元能否通过实线性组合表示任意实泛魔方矩阵，并揭示张成性质与矩阵阶数之间的关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergiy Koshkin",
+          "Jaeho Lee"
+        ],
+        "locator": "arXiv:2606.22221v1, §8, p. 16, affine alternative (“or already affine ones”). Restated in arXiv:2606.23735v1, §9, p. 21.",
+        "path": "README.md",
+        "prior_credit": "Koshkin and Lee pose the affine alternative and record the known full-space dimension in odd order. TrureTuring’s pinned KoshkinLeePanmagicSpan.result refutes the affine alternative at order 25 via its prime-order characterization. The authors ask separately about the span of the full family of panmagic permutations.",
+        "revision": "503a7d4361725706c58f8281b29033cd5983558e",
+        "sha256": "19bc521c73500839a81069e8ae311e78003cf53f865f0a3faa7b3344600a32c6"
+      },
+      "state": "preparing",
+      "target_digest": "5d3aa14e1ac3e47f16ea106a5cf798a3ec7d000fae7edcacdf7c026ba53953ef"
+    }
+  }
 }
